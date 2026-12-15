@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>桜丘中学校</title>
+<meta name="claude:search" content="桜丘中学校の紹介ページ。舞い落ちる桜の花びらのアニメーションを背景に、7つのスキル、3年間の学びと研修、探究学習、英語教育、ICT教育、学習サポート、高校のコースへのつながり、よくある質問を縦スクロールで紹介する学校案内のランディングページ。">
+<meta name="description" content="桜丘中学校。学びは「好き」からはじまる。英語は週6時間・うち4時間をネイティブ教員が担当、1人1台タブレット、文部科学大臣賞を受けたキャリア教育。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 中学：白い誌面に「深いベリー」と「桜ピンク」。トップは舞い落ちる桜の花びら */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --ink:#2a1320;
+  --sub:#6d5763;
+  --line:#f2dde6;
+  --tint:#fdf1f5;
+  --deep:#8a1f4f;          /* 深いベリー（帯・見出し） */
+  --accent:#ef4f8b;        /* 桜ピンク（差し色） */
+  --accent-on-dark:#ffb3cf;
+  --mark:#ffd9e7;
+  --on-dark:#fff6f9;
+  --hero-bg:#fff8fb;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gl:max(16px, env(safe-area-inset-left,0px));
+  --gr:max(16px, env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --lh-display:1.4; --lh-head:1.5; --lh-body:1.9; --lh-small:1.75;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:var(--lh-body); -webkit-font-smoothing:antialiased; overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+h1,h2,h3{margin:0; text-wrap:balance; line-height:var(--lh-head)}
+p{margin:0}
+img{display:block; max-width:100%}
+.wrap{max-width:1240px; margin:0 auto; padding-left:var(--gl); padding-right:var(--gr)}
+.en{font-family:var(--display); font-stretch:70%; font-weight:850; text-transform:uppercase; line-height:.86; letter-spacing:-.005em}
+.label{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--sub)}
+.mark{background:linear-gradient(transparent 60%, var(--mark) 60%); padding:0 .08em}
+.ac{color:var(--accent)}
+.nw{display:inline-block}
+
+/* header */
+.progress{position:fixed; left:0; right:0; top:0; height:3px; z-index:31; background:var(--accent); transform-origin:0 50%; transform:scaleX(0)}
+.site-head{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex; align-items:center; gap:24px; min-height:64px}
+.logo{display:flex; align-items:baseline; gap:10px; text-decoration:none}
+.logo .en{font-size:26px; font-stretch:80%; color:var(--deep)}
+.logo .en{white-space:nowrap}
+.logo small{white-space:nowrap; font-size:11px; color:var(--sub); letter-spacing:.08em}
+.nav{display:flex; gap:20px; margin-left:auto}
+.nav a{font-family:var(--body); font-weight:700; font-size:13.5px; letter-spacing:.02em; text-decoration:none; position:relative; white-space:nowrap}
+.nav a::after{content:""; position:absolute; left:0; right:0; bottom:2px; height:2px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+@media (max-width:1000px){.nav{display:none}}
+@media (max-width:1240px){.logo small{display:none} .nav{gap:16px}}
+@media (max-width:520px){.logo small{display:none}}
+
+/* hero */
+.hero{position:relative; min-height:calc(100svh - 64px); display:flex; align-items:center; overflow:hidden; background:var(--hero-bg)}
+.hero canvas{position:absolute; inset:0; width:100%; height:100%}
+.hero .wrap{position:relative; z-index:1; width:100%; padding-block:56px}
+.hero-meta{display:flex; flex-wrap:wrap; gap:8px 28px; margin-bottom:22px}
+.hero-meta b{color:var(--accent); font-weight:500}
+.hero h1{font-size:clamp(68px,13.5vw,196px); color:var(--deep)}
+.hero h1 .ln{display:block; overflow:hidden; padding-bottom:.04em}
+.hero h1 .ln > span{display:inline-block; animation:lineUp 1s var(--ease) both}
+.hero h1 .ln:nth-child(2) > span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3) > span{animation-delay:.24s}
+.hero h1 .dot{color:var(--accent)}
+@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+.catch{font-size:clamp(24px,3.4vw,42px); font-weight:900; line-height:var(--lh-display); margin-top:30px; animation:fadeUp .9s .5s var(--ease) both}
+.catch .strike{position:relative; display:inline-block; color:var(--sub)}
+.catch .strike::after{content:""; position:absolute; left:0; right:0; top:54%; height:3px; background:var(--ink); transform-origin:left; animation:sweep .5s 1.2s var(--ease) both}
+.catch .hl{position:relative; display:inline-block; color:var(--accent)}
+.catch .hl::after{content:""; position:absolute; left:-.05em; right:-.05em; bottom:.08em; height:.32em; background:var(--mark); z-index:-1; transform-origin:left; animation:sweep .7s 1.5s var(--ease) both}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeUp{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+.hero-badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; animation:fadeUp .9s .8s var(--ease) both}
+.chip{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--deep); padding:4px 12px; font-size:13px; font-weight:700; color:var(--deep); background:var(--bg)}
+.chip.fill{background:var(--deep); color:var(--on-dark)}
+.chip i{width:7px; height:7px; background:var(--accent); border-radius:50%; display:block}
+.scroll-cue{display:flex; align-items:center; gap:12px; margin-top:34px}
+.scroll-cue i{display:block; width:1px; height:56px; background:var(--line); position:relative; overflow:hidden}
+.scroll-cue i::after{content:""; position:absolute; left:0; top:0; width:1px; height:20px; background:var(--accent); animation:drop 2s infinite}
+@keyframes drop{from{transform:translateY(-20px)}to{transform:translateY(56px)}}
+
+/* marquee */
+.marquee{overflow:hidden; white-space:nowrap; border-bottom:1px solid var(--line)}
+.marquee.dark{background:var(--deep); color:var(--on-dark); border:0}
+.mq-track{display:inline-flex; padding-block:16px; animation:mq 40s linear infinite}
+.marquee.rev .mq-track{animation-direction:reverse; animation-duration:46s}
+.mq-track span{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:clamp(36px,5.4vw,72px); text-transform:uppercase; line-height:1; padding-right:.45em}
+.mq-track span.o{color:transparent; -webkit-text-stroke:1.2px currentColor}
+.mq-track span.a{color:var(--accent)}
+.marquee.dark .mq-track span.a{color:var(--accent-on-dark)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section */
+.block{padding-block:clamp(80px,11vw,150px)}
+.block.tint{background:var(--tint)}
+.sec-head{display:grid; grid-template-columns:minmax(0,1fr); gap:24px; margin-bottom:clamp(44px,6vw,76px)}
+.sec-head > div{min-width:0}
+.sec-head > div + div{padding-left:min(38%, 460px)}
+.sec-head .label{display:block; margin-bottom:14px}
+.sec-head .en{font-size:clamp(60px,9.5vw,136px); color:var(--deep)}
+.sec-head h2.ja{font-size:clamp(23px,2.8vw,32px); font-weight:900; line-height:var(--lh-head); margin-bottom:16px}
+.sec-head p{color:var(--sub); max-width:36em}
+@media (max-width:860px){.sec-head > div + div{padding-left:0}}
+
+/* concept */
+.concept{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:48px; align-items:start}
+.concept-quote{font-size:clamp(26px,3.4vw,42px); font-weight:900; line-height:var(--lh-display)}
+.concept-quote .sm{display:block; font-size:.45em; color:var(--sub); font-weight:700; margin-bottom:14px; letter-spacing:.04em}
+.concept-text{display:flex; flex-direction:column; gap:20px; color:var(--sub)}
+.kw{display:flex; flex-wrap:wrap; gap:8px}
+.kw span{font-size:13px; font-weight:700; border:1px solid var(--line); padding:4px 14px; border-radius:999px; color:var(--deep); background:var(--bg)}
+.kw span::before{content:"# "; color:var(--accent)}
+.unis-target{margin-top:clamp(48px,6vw,72px); display:grid; grid-template-columns:auto minmax(0,1fr); border-top:2px solid var(--deep)}
+.unis-target > .label{padding:22px 32px 22px 0; color:var(--deep)}
+.unis-target ul{margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap}
+.unis-target li{padding:18px 26px; border-left:1px solid var(--line); display:flex; flex-direction:column; gap:2px}
+.unis-target li b{font-size:clamp(20px,2.2vw,26px); font-weight:900; color:var(--deep); line-height:1.3}
+.unis-target li small{font-size:12.5px; color:var(--sub)}
+@media (max-width:860px){.concept{grid-template-columns:1fr} .unis-target{grid-template-columns:1fr} .unis-target > .label{padding-bottom:0} .unis-target li{border-left:0; padding-left:0; padding-right:28px}}
+
+/* stats */
+.stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:2px solid var(--deep); margin-bottom:56px}
+.stat{padding:22px 22px 6px 0; display:flex; flex-direction:column; gap:4px; min-width:0}
+.stat + .stat{padding-left:22px; border-left:1px solid var(--line)}
+.stat .num{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:clamp(56px,7.5vw,104px); line-height:.9; color:var(--deep); font-variant-numeric:tabular-nums}
+.stat .num small{font-size:.32em; margin-left:6px; font-stretch:90%; color:var(--accent)}
+.stat .k{font-size:13.5px; line-height:var(--lh-small); color:var(--sub)}
+@media (max-width:620px){.stats{grid-template-columns:1fr} .stat + .stat{padding-left:0; border-left:0; border-top:1px solid var(--line)}}
+
+/* feature cards */
+.feats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px}
+.feats.three{grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px}
+.feat{display:flex; flex-direction:column; gap:14px; min-width:0}
+.feat .num-tag{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:48px; line-height:.9; color:var(--accent)}
+.feat .sub{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; color:var(--accent); text-transform:uppercase}
+.feat h3{font-size:22px; font-weight:900}
+.feat p{font-size:14.5px; line-height:var(--lh-small); color:var(--sub)}
+.feat ul{margin:0; padding:0; list-style:none; font-size:14px; display:flex; flex-direction:column; gap:4px}
+.feat li{padding-left:1.1em; position:relative}
+.feat li::before{content:""; position:absolute; left:0; top:.8em; width:6px; height:6px; background:var(--accent)}
+@media (max-width:900px){.feats,.feats.three{grid-template-columns:1fr}}
+
+/* photo with placeholder (img/ に写真を置くと差し替わる) */
+.ph{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--tint) repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb,var(--deep) 6%,transparent) 14px 15px)}
+.ph::before{content:attr(data-ph); position:absolute; inset:auto 12px 10px auto; font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--sub)}
+.ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; transition:transform 1s var(--ease)}
+.feat:hover .ph img{transform:scale(1.06)}
+
+/* roadmap */
+.road{margin-top:72px; background:var(--tint); padding:clamp(28px,4vw,48px)}
+.block.tint .road{background:var(--bg)}
+.road-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:baseline; margin-bottom:28px}
+.road-head h3{font-size:22px; font-weight:900}
+.steps{display:grid; grid-template-columns:repeat(var(--n,3),minmax(0,1fr)); position:relative}
+.steps::before{content:""; position:absolute; left:0; right:0; top:22px; height:2px; background:var(--line)}
+.steps .bar{position:absolute; left:0; top:22px; height:2px; width:100%; background:var(--accent); transform-origin:left}
+.step{position:relative; padding-right:16px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.step .pt{width:46px; height:46px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); display:grid; place-items:center; font-family:var(--display); font-weight:800; color:var(--accent); position:relative; z-index:1}
+.step:last-child .pt{background:var(--accent); color:var(--on-dark)}
+.step b{font-size:clamp(19px,2.2vw,26px); font-weight:900; line-height:1.3}
+.step span{font-size:13.5px; line-height:var(--lh-small); color:var(--sub)}
+@media (max-width:640px){.steps{grid-template-columns:1fr; gap:22px} .steps::before,.steps .bar{display:none}}
+
+/* years timeline */
+.years{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:2px solid var(--deep)}
+.yr{padding:26px 24px 30px 0; display:flex; flex-direction:column; gap:12px; min-width:0}
+.yr + .yr{padding-left:24px; border-left:1px solid var(--line)}
+.yr .g{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:clamp(44px,5vw,64px); line-height:.9; color:var(--deep)}
+.yr .g small{font-size:.4em; color:var(--accent); margin-left:6px}
+.yr h3{font-size:19px; font-weight:900}
+.yr p{font-size:14.5px; color:var(--sub); line-height:var(--lh-small)}
+.unit{display:flex; flex-direction:column; gap:6px; margin-top:4px}
+.unit div{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; font-size:13.5px}
+.unit div i{grid-column:1/-1; height:6px; background:var(--line); position:relative; overflow:hidden}
+.unit div i::after{content:""; position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--accent); transform-origin:left; transform:scaleX(0); transition:transform 1.2s .3s var(--ease)}
+.in .unit div i::after, .unit.in div i::after{transform:scaleX(1)}
+.unit b{font-family:var(--display); font-stretch:80%; font-size:16px; color:var(--deep)}
+@media (max-width:860px){.years{grid-template-columns:1fr} .yr + .yr{padding-left:0; border-left:0; border-top:1px solid var(--line)}}
+
+/* results */
+.res{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+.rc{background:var(--bg); border:1px solid var(--line); padding:22px; display:flex; flex-direction:column; gap:8px; min-width:0}
+/* */.block:not(.tint) .rc{background:var(--tint); border-color:transparent}
+.rc.hl{background:var(--deep)!important; color:var(--on-dark); border-color:var(--deep)}
+.rc .label{color:var(--accent)}
+.rc.hl .label{color:var(--accent-on-dark)}
+.rc .n{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:clamp(54px,6vw,84px); line-height:.9; font-variant-numeric:tabular-nums}
+.rc .n small{font-size:.3em; margin-left:4px; font-stretch:90%}
+.rc ul{margin:0; padding:0; list-style:none; font-size:13px; line-height:1.7; color:var(--sub)}
+.rc.hl ul{color:color-mix(in srgb,var(--on-dark) 80%,transparent)}
+.res-note{margin-top:16px; font-size:12.5px; color:var(--sub); line-height:var(--lh-small)}
+@media (max-width:960px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.res{grid-template-columns:1fr}}
+
+/* dark band */
+.band{margin-top:80px; background:var(--deep); color:var(--on-dark); padding:clamp(28px,4vw,52px)}
+.band h3{font-size:clamp(22px,2.6vw,30px); font-weight:900}
+.band > p{margin-top:10px; color:color-mix(in srgb,var(--on-dark) 80%,transparent); max-width:44em}
+.band .label{color:var(--accent-on-dark)}
+
+/* faq */
+.faq{border-top:2px solid var(--deep)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none; cursor:pointer; padding:22px 48px 22px 0; position:relative; font-weight:700; font-size:17px; line-height:var(--lh-head); display:flex; gap:18px; align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:26px; color:var(--accent); line-height:1}
+.faq summary::after{content:"+"; position:absolute; right:4px; top:16px; font-family:var(--display); font-size:30px; font-weight:400; transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 0 24px 44px; color:var(--sub); max-width:46em}
+
+/* other courses */
+.others{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.oc{display:flex; flex-direction:column; gap:10px; padding:28px; text-decoration:none; border:1px solid var(--line); position:relative; transition:border-color .3s, transform .3s var(--ease)}
+.oc:hover{border-color:var(--oc); transform:translateY(-4px)}
+.oc .en{font-size:clamp(36px,4.4vw,56px); color:var(--oc)}
+.oc b{font-size:17px}
+.oc p{font-size:14px; color:var(--sub); line-height:var(--lh-small)}
+.oc .go{font-family:var(--display); font-weight:700; font-size:14px; color:var(--oc); margin-top:6px}
+@media (max-width:760px){.others{grid-template-columns:1fr}}
+
+/* closing */
+.closing{background:var(--deep); color:var(--on-dark); position:relative; overflow:hidden; padding:clamp(90px,12vw,160px) 0 clamp(150px,18vw,250px)}
+.closing .label{color:var(--accent-on-dark)}
+.closing h2{font-size:clamp(28px,3.8vw,48px); font-weight:900; line-height:var(--lh-display); margin:18px 0 20px}
+.closing p{max-width:34em; color:color-mix(in srgb,var(--on-dark) 85%,transparent)}
+.cl-word{position:absolute; left:var(--gl); right:var(--gr); bottom:clamp(10px,2vw,28px); margin:0; font-size:clamp(64px,14vw,220px); line-height:.82; white-space:nowrap; pointer-events:none}
+.cl-word .w1{color:var(--accent-on-dark)}
+.cl-word .dot{color:var(--accent-on-dark)}
+
+/* footer */
+.site-foot .wrap{padding-block:56px 40px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:32px}
+.site-foot .en{font-size:clamp(40px,6vw,72px); color:var(--deep)}
+.site-foot address{font-style:normal; font-size:14px; color:var(--sub); margin-top:14px}
+.foot-nav{display:grid; grid-template-columns:repeat(2,auto); gap:6px 32px; align-content:start}
+.foot-nav a{font-family:var(--display); font-stretch:90%; font-weight:600; text-decoration:none; font-size:15px}
+.foot-nav a:hover{color:var(--accent)}
+.copy{grid-column:1/-1; border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+@media (max-width:640px){.site-foot .wrap{grid-template-columns:1fr}}
+
+/* reveal */
+@media (prefers-reduced-motion: no-preference){
+  [data-anim]{opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--d,0) * .1s)}
+  [data-anim="left"]{transform:translateX(-36px)}
+  [data-anim="zoom"]{transform:scale(.92)}
+  [data-anim].in{opacity:1; transform:none}
+  .steps .bar{transform:scaleX(0); transition:transform 1.6s .2s var(--ease)}
+  .steps.in .bar{transform:scaleX(1)}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .unit div i::after{transform:none}
+}
+
+/* ほかのページへ戻るリンク */
+.home-link{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-decoration:none; color:var(--sub); white-space:nowrap; padding:6px 12px; border:1px solid var(--line); transition:color .2s, border-color .2s}
+.home-link:hover{color:var(--accent); border-color:var(--accent)}
+@media (max-width:1000px){.home-link{margin-left:auto}}
+@media (max-width:520px){.site-head .wrap{gap:12px} .logo .en{font-size:21px} .home-link{font-size:11px; padding:5px 8px; letter-spacing:.02em}}
+
+
+/* --- 中学専用 --- */
+.peak-note{font-size:14.5px; color:var(--sub); margin-top:14px; max-width:40em; animation:fadeUp .9s 1s var(--ease) both}
+
+/* 7つのスキル */
+.skills{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:clamp(48px,6vw,72px)}
+.sk{background:var(--tint); padding:22px; display:flex; flex-direction:column; gap:6px; min-width:0; transition:transform .3s var(--ease), background .3s}
+.sk:hover{transform:translateY(-4px); background:var(--mark)}
+.sk .n{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:40px; line-height:1; color:var(--accent)}
+.sk b{font-size:18px; font-weight:900; color:var(--deep)}
+.sk span{font-size:13px; color:var(--sub); line-height:var(--lh-small)}
+.sk.lead{background:var(--deep); color:var(--on-dark); justify-content:flex-end}
+.sk.lead b{color:var(--on-dark); font-size:20px}
+.sk.lead span{color:color-mix(in srgb,var(--on-dark) 80%,transparent)}
+@media (max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 学年の行事タグ */
+.yr .ev{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
+.yr .ev span{font-size:12.5px; font-weight:700; padding:3px 10px; background:var(--tint); color:var(--deep)}
+.yr .ev span.opt{background:transparent; border:1px dashed var(--accent); color:var(--accent)}
+
+/* 英語 週6時間 */
+.week{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:24px 0 10px}
+.week i{display:grid; place-items:center; aspect-ratio:1; font-style:normal; font-family:var(--display); font-weight:800; font-size:clamp(14px,1.8vw,20px); background:var(--bg); border:1px solid var(--line); color:var(--deep)}
+.week i.net{background:var(--accent); border-color:var(--accent); color:#fff}
+.legend{display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--sub)}
+.legend span::before{content:""; display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-1px; background:var(--bg); border:1px solid var(--line)}
+.legend span.net::before{background:var(--accent); border-color:var(--accent)}
+.eng{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:start}
+.eng-big{font-family:var(--display); font-stretch:70%; font-weight:900; font-size:clamp(100px,15vw,200px); line-height:.8; color:var(--deep)}
+.eng-big small{font-size:.3em; color:var(--accent)}
+@media (max-width:860px){.eng{grid-template-columns:1fr}}
+
+/* 海外研修 */
+.trips{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:28px}
+.trips div{border:1px solid color-mix(in srgb,var(--on-dark) 30%,transparent); padding:22px; display:flex; flex-direction:column; gap:6px}
+.trips .where{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:36px; line-height:1; color:var(--accent-on-dark)}
+.trips b{font-size:17px}
+.trips span{font-size:13.5px; color:color-mix(in srgb,var(--on-dark) 78%,transparent); line-height:var(--lh-small)}
+@media (max-width:640px){.trips{grid-template-columns:1fr}}
+
+/* 受賞 */
+.awards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:56px}
+.aw{border-top:3px solid var(--accent); padding:18px 4px 0; display:flex; flex-direction:column; gap:4px}
+.aw b{font-size:clamp(17px,1.9vw,21px); font-weight:900; color:var(--deep); line-height:1.4}
+.aw span{font-size:13px; color:var(--sub)}
+@media (max-width:760px){.awards{grid-template-columns:1fr}}
+
+/* 学習サポート：1日の流れ */
+.day{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:2px solid var(--deep)}
+.day > div{padding:22px 20px 24px 0; display:flex; flex-direction:column; gap:8px; min-width:0}
+.day > div + div{padding-left:20px; border-left:1px solid var(--line)}
+.day .t{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:clamp(36px,4vw,52px); line-height:.9; color:var(--accent)}
+.day b{font-size:18px; font-weight:900}
+.day span{font-size:13.5px; color:var(--sub); line-height:var(--lh-small)}
+@media (max-width:860px){.day{grid-template-columns:1fr 1fr} .day > div:nth-child(3){padding-left:0; border-left:0}}
+@media (max-width:520px){.day{grid-template-columns:1fr} .day > div + div{padding-left:0; border-left:0; border-top:1px solid var(--line)}}
+
+.lab{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:center}
+.lab .ph{aspect-ratio:5/4}
+.lab-list{margin:0; padding:0; list-style:none; border-top:2px solid var(--deep)}
+.lab-list li{display:grid; grid-template-columns:56px minmax(0,1fr); gap:16px; padding:20px 0; border-bottom:1px solid var(--line)}
+.lab-list .i{font-family:var(--display); font-stretch:70%; font-weight:850; font-size:34px; color:var(--accent); line-height:1}
+.lab-list b{display:block; font-size:18px; font-weight:900; margin-bottom:4px}
+.lab-list span{font-size:14px; color:var(--sub); line-height:var(--lh-small)}
+@media (max-width:860px){.lab{grid-template-columns:1fr}}
+
+
+.others.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.others.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!--
+  写真の差し替え：同じ階層に img フォルダを作り、下の名前で写真を置くだけで反映されます（無い間は斜線のダミー表示）。
+  j-trip.jpg（研修旅行）／j-entre.jpg（起業家精神教育）／j-career.jpg（進路探究）／j-aigrow.jpg（Ai GROW）／j-ict.jpg（タブレット）
+-->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="en">Sakuragaoka JHS</span><small>桜丘中学校</small></a>
+    <nav class="nav" aria-label="ページ内">
+      <a href="#concept">コンセプト</a>
+      <a href="#years">3年間</a>
+      <a href="#inquiry">探究</a>
+      <a href="#english">英語・ICT</a>
+      <a href="#support">学習サポート</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="home-link" target="_top" href="../">← 桜丘TOP</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-meta">
+        <span class="label">Sakuragaoka Junior High School</span>
+        <span class="label">Since 1924 / <b>中高一貫</b></span>
+      </div>
+      <h1 class="en" aria-label="Curious minds grow.">
+        <span class="ln"><span>Curious</span></span>
+        <span class="ln"><span>Minds</span></span>
+        <span class="ln"><span>Grow<span class="dot">.</span></span></span>
+      </h1>
+      <p class="catch">学びは、<span class="strike">やらされる</span>ものではなく<br><span class="hl">「好き」</span>からはじまる。</p>
+      <p class="peak-note">興味あるものを探して、学びの楽しさを知る3年間。<br>中学で育てた「好き」と「ナゼ？」が、高校の学びと未来の進路につながります。</p>
+      <div class="hero-badges">
+        <span class="chip fill">桜丘中学校</span>
+        <span class="chip"><i></i>英語 週6時間</span>
+        <span class="chip"><i></i>1人1台タブレット</span>
+        <span class="chip"><i></i>キャリア教育 文部科学大臣賞</span>
+      </div>
+      <div class="scroll-cue"><i></i><span class="label">Scroll</span></div>
+    </div>
+  </section>
+
+  <div class="marquee dark" aria-hidden="true">
+    <div class="mq-track">
+      <span>Curious</span><span class="o">×</span><span class="a">Create</span><span class="o">×</span><span>Connect</span><span class="o">×</span><span class="a">Challenge</span><span class="o">×</span>
+      <span>Curious</span><span class="o">×</span><span class="a">Create</span><span class="o">×</span><span>Connect</span><span class="o">×</span><span class="a">Challenge</span><span class="o">×</span>
+    </div>
+  </div>
+
+  <!-- CONCEPT -->
+  <section class="block" id="concept">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-anim="left"><span class="label">Seven skills</span><h2 class="en">Concept</h2></div>
+        <div data-anim>
+          <h2 class="ja">未来をカタチにするための、<br>7つのスキル。</h2>
+          <p>中学・高校で学ぶことは、未来の自分に近づくための一歩。桜丘では、座学だけでは学べない「自分の可能性を最大限に引き出す力」を、6年間かけて育てます。</p>
+        </div>
+      </div>
+
+      <div class="concept">
+        <p class="concept-quote" data-anim="left"><span class="sm">桜丘の中学3年間</span>「好き」と「ナゼ？」を<br>入り口に、<span class="mark">学ぶ楽しさ</span>を<br>知る3年間。</p>
+        <div class="concept-text" data-anim style="--d:2">
+          <p>身の回りのことを当たり前と思わずに「ナゼ？」と問い、自分の「好き」を手がかりに学びを広げていく。中学では、研修旅行や探究、英語、タブレットを使った学びを通して、学ぶことそのものを楽しめる土台をつくります。その力は、高校のコース選択、そして大学やその先の進路へとつながっていきます。</p>
+          <div class="kw"><span>中高一貫</span><span>“好き”からはじめる</span><span>探究</span><span>活きた英語</span><span>ICT</span></div>
+        </div>
+      </div>
+
+      <div class="skills">
+        <div class="sk lead" data-anim><b>7つのスキル</b><span>自分の可能性を最大限に引き出すために</span></div>
+        <div class="sk" data-anim style="--d:1"><span class="n">01</span><b>課題発見力</b><span>“ナゼ？”を探すチカラ</span></div>
+        <div class="sk" data-anim style="--d:2"><span class="n">02</span><b>創造力</b><span>“0”を“1”にするチカラ</span></div>
+        <div class="sk" data-anim style="--d:3"><span class="n">03</span><b>論理的思考力</b><span>バラバラなものをつなげるチカラ</span></div>
+        <div class="sk" data-anim><span class="n">04</span><b>自己学習能力</b><span>自ら前に進むチカラ</span></div>
+        <div class="sk" data-anim style="--d:1"><span class="n">05</span><b>グローバルな視野</b><span>世界を見渡すチカラ</span></div>
+        <div class="sk" data-anim style="--d:2"><span class="n">06</span><b>協働力</b><span>他者を理解するチカラ</span></div>
+        <div class="sk" data-anim style="--d:3"><span class="n">07</span><b>自己肯定感</b><span>自分を客観的に見るチカラ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 YEARS -->
+  <section class="block tint" id="years">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-anim="left"><span class="label">3-year journey</span><h2 class="en">3 Years</h2></div>
+        <div data-anim>
+          <h2 class="ja">楽しむ、固める、挑戦する。<br>計画的に過ごす3年間。</h2>
+          <p>学年ごとにねらいをはっきりさせ、研修旅行や探究とあわせて一歩ずつ成長していきます。</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat" data-anim><span class="num"><span data-count="34">34</span><small>時間</small></span><span class="k">週あたりの授業時間（中1〜中3）。3年間で102時間分を学びます</span></div>
+        <div class="stat" data-anim style="--d:1"><span class="num"><span data-count="6">6</span><small>時間</small></span><span class="k">英語の週あたりの授業時間。3年間でいちばん多く学ぶ教科です</span></div>
+        <div class="stat" data-anim style="--d:2"><span class="num"><span data-count="3">3</span><small>研修</small></span><span class="k">宿泊研修・広島研修・探究研修。毎年、全員が学びのある研修旅行へ</span></div>
+      </div>
+
+      <div class="years">
+        <div class="yr" data-anim>
+          <span class="g">01<small>中1</small></span>
+          <h3>学ぶ楽しさを知る</h3>
+          <p>学ぶことの楽しさを感じながら、生活リズムを整える1年。宿泊研修では仲間とアクティビティに挑戦し、コミュニケーションの大切さを学びます。</p>
+          <div class="ev"><span>宿泊研修</span><span>アフタースクールレッスン</span></div>
+        </div>
+        <div class="yr" data-anim style="--d:1">
+          <span class="g">02<small>中2</small></span>
+          <h3>学習の土台をつくる</h3>
+          <p>基礎を定着させ、学習の土台をつくり上げる1年。広島研修で平和について考え、探究では起業家精神教育に取り組みます。</p>
+          <div class="ev"><span>広島研修</span><span>起業家精神教育</span></div>
+        </div>
+        <div class="yr" data-anim style="--d:2">
+          <span class="g">03<small>中3</small></span>
+          <h3>可能性に挑戦する</h3>
+          <p>自分の可能性を理解し、さまざまなことに積極的に挑戦する1年。探究研修で地域の課題に向き合い、高校のコース選択に向けて進路を探究します。</p>
+          <div class="ev"><span>探究研修</span><span>進路探究</span><span class="opt">海外研修（希望制）</span></div>
+        </div>
+      </div>
+
+      <div class="road" data-anim>
+        <div class="road-head"><h3>探究で育てる「伝える力」</h3><span class="label">Inquiry roadmap</span></div>
+        <div class="steps">
+          <span class="bar" aria-hidden="true"></span>
+          <div class="step"><span class="pt">中1</span><b>伝える</b><span>プレゼンテーションの基礎を学び、学園祭でグループ発表</span></div>
+          <div class="step"><span class="pt">中2</span><b>つくる</b><span>起業家精神教育で商品を考え、社会の仕組みを体験</span></div>
+          <div class="step"><span class="pt">中3</span><b>描く</b><span>自分は何者かを考え、これからのキャリアを発表する</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRY -->
+  <section class="block" id="inquiry">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-anim="left"><span class="label">Inquiry-based learning</span><h2 class="en">Inquiry</h2></div>
+        <div data-anim>
+          <h2 class="ja">正解のない問いに、<br>自分らしい答えを。</h2>
+          <p>変化の激しい時代に必要なのは、正解のない問いに対して自分らしい答えを見つける力。桜丘の探究は、少しでもリアルに社会を経験できるように設計されています。</p>
+        </div>
+      </div>
+
+      <div class="awards">
+        <div class="aw" data-anim><b>文部科学大臣賞</b><span>第17回 キャリア教育優良校</span></div>
+        <div class="aw" data-anim style="--d:1"><b>ユネスコスクール</b><span>認定校</span></div>
+        <div class="aw" data-anim style="--d:2"><b>文部科学大臣賞</b><span>日本e-Learning大賞（ICT教育）</span></div>
+      </div>
+
+      <div class="feats">
+        <article class="feat" data-anim>
+          <div class="ph" data-ph="img/j-trip.jpg"><img src="../img/j-trip.jpg" alt="人工芝の上で笑う生徒たち"></div>
+          <span class="num-tag">01</span>
+          <span class="sub">Study trip</span>
+          <h3>研修旅行</h3>
+          <p>楽しいだけでなく「学び」と「気づき」のある内容に、毎年アップデートしています。中2の広島研修で考えた平和を、中3の探究研修では別の角度から捉え直し、地域の課題を解決する提案を考えます。</p>
+        </article>
+        <article class="feat" data-anim style="--d:1">
+          <div class="ph" data-ph="img/j-entre.jpg"><img src="../img/j-entre.jpg" alt="教室にいる生徒たち"></div>
+          <span class="num-tag">02</span>
+          <span class="sub">Entrepreneurship</span>
+          <h3>起業家精神教育</h3>
+          <p>一つの「商品」にまつわる仕事の種類と、そこに活かされる「得意」を学びます。2026年度の中2は防災グッズを考案し、銀行員の方に融資を相談。借用書を書くところまで体験しました。</p>
+        </article>
+        <article class="feat" data-anim>
+          <div class="ph" data-ph="img/j-career.jpg"><img src="../img/j-career.jpg" alt="教科書を手にほほえむ生徒"></div>
+          <span class="num-tag">03</span>
+          <span class="sub">Career inquiry</span>
+          <h3>進路探究（コース選択）</h3>
+          <p>夢の実現を目指し、「自分は何者なのか」を考えながら、大学の学問も踏まえて3年間でキャリアプランを組み立てます。保護者へのプレゼンなど、定期的に考えを発表して深めていきます。</p>
+        </article>
+        <article class="feat" data-anim style="--d:1">
+          <div class="ph" data-ph="img/j-aigrow.jpg"><img src="../img/j-aigrow.jpg" alt="中庭に立つ生徒"></div>
+          <span class="num-tag">04</span>
+          <span class="sub">Ai GROW</span>
+          <h3>Ai GROW（自己分析）</h3>
+          <p>定期的な自己分析で、自分の心の変化を知ることができます。さまざまな取り組みを通してどんな変化があったのかを確かめ、データに基づいて学びを改善していきます。</p>
+        </article>
+      </div>
+
+      <div class="band" data-anim>
+        <span class="label">MC system</span>
+        <h3>毎日の「MC」が、伝える力を育てる。</h3>
+        <p>桜丘では日直を「MC」と呼びます。朝礼前に担任と1日の流れを確認し、配布物を配り、号令をかけ、連絡事項をクラスに伝える。全員に伝わる話し方を毎日工夫することが、表現力の向上につながります。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee rev" aria-hidden="true">
+    <div class="mq-track">
+      <span>Why</span><span class="o">?</span><span class="a">Think</span><span class="o">/</span><span>Share</span><span class="o">/</span><span class="a">Grow</span><span class="o">/</span>
+      <span>Why</span><span class="o">?</span><span class="a">Think</span><span class="o">/</span><span>Share</span><span class="o">/</span><span class="a">Grow</span><span class="o">/</span>
+    </div>
+  </div>
+
+  <!-- ENGLISH & ICT -->
+  <section class="block tint" id="english">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-anim="left"><span class="label">English &amp; ICT</span><h2 class="en">English</h2></div>
+        <div data-anim>
+          <h2 class="ja">知っている英語から、<br>使える「活きた英語」へ。</h2>
+          <p>単語や文法を知っているだけでなく、相手に思いを伝えるための英語を。ネイティブの先生が日常的にいる環境で学びます。</p>
+        </div>
+      </div>
+
+      <div class="eng">
+        <div data-anim="left">
+          <p class="label">Native English Teachers</p>
+          <div class="eng-big"><span data-count="4">4</span><small>/ 6時間</small></div>
+          <div class="week" aria-label="週6時間の英語のうち4時間をネイティブ教員が担当">
+            <i class="net">N</i><i class="net">N</i><i class="net">N</i><i class="net">N</i><i>J</i><i>J</i>
+          </div>
+          <div class="legend"><span class="net">ネイティブ教員（NET）</span><span>日本人教員</span></div>
+        </div>
+        <div class="feat" data-anim style="--d:2">
+          <ul>
+            <li><b>NET（Native English Teachers）</b>：週6時間の英語のうち4時間を担当。行事の引率や副担任としても関わります</li>
+            <li><b>英検Week</b>：年3回の英検前の1週間は、全校をあげて授業内で英検対策。スコアの伸びを記録し、校内表彰も</li>
+            <li><b>アフタースクールレッスン</b>：中1は週1回、放課後にNETとアクティビティで英語を楽しみます</li>
+            <li><b>オンライン英会話</b>：希望者はマンツーマンで受講できます</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="band" data-anim>
+        <span class="label">Overseas programs / 中3・希望制</span>
+        <h3>教科としての英語から、伝えるための英語へ。</h3>
+        <p>中3では希望者が海外研修に参加できます。英語力だけでなく、現地の人たちとの交流を通して将来の視野を広げます。</p>
+        <div class="trips">
+          <div><span class="where">Australia</span><b>オーストラリア研修</b><span>ケアンズの姉妹校で約10日間。バディと一緒に授業を受け、ホームステイで英語での自己表現に挑戦します。</span></div>
+          <div><span class="where">Cebu</span><b>セブ英語研修</b><span>毎日6時間の個人レッスンと2時間のグループレッスン。ボランティアや自然保護区の探訪も英語で体験します。</span></div>
+        </div>
+      </div>
+
+      <div class="lab" style="margin-top:80px">
+        <div class="ph" data-anim="left" data-ph="img/j-ict.jpg"><img src="../img/j-ict.jpg" alt="教室の窓際に座る生徒"></div>
+        <div data-anim style="--d:2">
+          <p class="label">ICT / 日本e-Learning大賞 文部科学大臣賞</p>
+          <h3 style="font-size:clamp(22px,2.6vw,30px);font-weight:900;margin:10px 0 18px">1人1台のタブレットで、<br>創り出す力を育てる。</h3>
+          <ul class="lab-list">
+            <li><span class="i">01</span><div><b>創造力の育成</b><span>タブレットを、新しい価値を生み出すきっかけに。</span></div></li>
+            <li><span class="i">02</span><div><b>ネット・リテラシー教育</b><span>講習会で、発信する責任とSNSに潜む危険性を学びます。</span></div></li>
+            <li><span class="i">03</span><div><b>授業・HR・部活で活用</b><span>学習のサポートから部活動の技術向上まで、使い方は十人十色。</span></div></li>
+            <li><span class="i">04</span><div><b>家庭でも学べる</b><span>予習・復習や宿題の提出も。学びたい瞬間に、どこでも学べます。</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="block" id="support">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-anim="left"><span class="label">Study support</span><h2 class="en">Support</h2></div>
+        <div data-anim>
+          <h2 class="ja">自分で学ぶ習慣を、<br>学校と家庭で一緒に育てる。</h2>
+          <p>計画・実行・評価・改善のサイクルを、毎日の小さな習慣から身につけます。学校と家庭が様子を共有し、生徒の自立を支えます。</p>
+        </div>
+      </div>
+
+      <div class="day">
+        <div data-anim><span class="t">7:30</span><b>朝から使える学習室</b><span>私語厳禁の自習室と、複数で学び合う教え合い学習室。部活の前後にも使えます。</span></div>
+        <div data-anim style="--d:1"><span class="t">After</span><b>OB・OGチューター</b><span>放課後の学習施設には卒業生のチューターが常駐。分からないことをその場で相談できます。</span></div>
+        <div data-anim style="--d:2"><span class="t">Home</span><b>SSノート・カテガク</b><span>学習手帳「SSノート」で計画と学習時間を記録。中学のみの「家庭学習帳（カテガク）」で毎日の学習習慣と記述力を育てます。</span></div>
+        <div data-anim style="--d:3"><span class="t">Break</span><b>長期休暇無料講習</b><span>興味・関心に合わせて、複数の講座から選んで受講。休みの間も学習リズムを崩しません。</span></div>
+      </div>
+
+      <div class="band" data-anim>
+        <span class="label">School × Home</span>
+        <h3>学校と家庭をつなぐ、毎日の記録。</h3>
+        <p>SSノートには「To Doリスト」「教科ごとの学習時間」「今日のひと言」を書き、定期的に保護者の方にも確認していただきます。家庭学習帳の日記では、言葉では伝えにくい気持ちも担任の先生に伝えられます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block tint" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-anim="left"><span class="label">Questions</span><h2 class="en">FAQ</h2></div>
+        <div data-anim><h2 class="ja">よくある質問。</h2><p>よくいただく質問をまとめました。</p></div>
+      </div>
+      <div class="faq">
+        <details><summary><span class="q">Q</span>英語が苦手でも大丈夫ですか？</summary><p class="a">大丈夫です。中1は週1回、放課後にネイティブの先生とアクティビティを通して英語を楽しむアフタースクールレッスンがあります。年3回の「英検Week」では授業内で検定対策を行い、スコアの伸びを記録しながら少しずつ力をつけていきます。</p></details>
+        <details><summary><span class="q">Q</span>タブレットは何に使いますか？</summary><p class="a">授業・HR・部活動のほか、家庭での予習・復習や宿題の提出にも使います。あわせてネット・リテラシー講習会で、SNSで発信する責任や危険性についても学びます。</p></details>
+        <details><summary><span class="q">Q</span>勉強の習慣はどうやって身につけますか？</summary><p class="a">学習手帳「SSノート」で毎日の計画と学習時間を記録し、中学のみの「家庭学習帳（カテガク）」で自分に必要な学習に毎日取り組みます。学習室は朝7時30分から使え、放課後は卒業生のチューターに質問もできます。</p></details>
+        <details><summary><span class="q">Q</span>研修旅行はどこへ行きますか？</summary><p class="a">中1は宿泊研修、中2は広島研修、中3は探究研修に全員で参加します。中3では希望者がオーストラリア研修やセブ英語研修に参加することもできます。</p></details>
+        <details><summary><span class="q">Q</span>高校ではどのコースに進めますか？</summary><p class="a">中3の進路探究で自分の将来と大学の学問を考えながら、高校のコースを選びます。高校にはスーパーアカデミックコース、アカデミックコース、国際教養コースがあります。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- TO SENIOR HIGH -->
+  <section class="block" id="courses">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:40px">
+        <div data-anim="left"><span class="label">To senior high school</span><h2 class="ja" style="font-size:clamp(23px,2.8vw,32px);font-weight:900">その先の、高校のコースへ</h2></div>
+        <div data-anim><a class="home-link" target="_top" href="../h/">高校の概要を見る →</a></div>
+      </div>
+      <div class="others three">
+        <a class="oc" target="_top" href="../s/" style="--oc:#9b111e" data-anim>
+          <span class="label">Super Academic / 難関選抜</span>
+          <span class="en">Super Academic</span>
+          <b>スーパーアカデミックコース</b>
+          <p>最難関大学合格を通過点に、社会で活躍できる「人財」へ。</p>
+          <span class="go">View course →</span>
+        </a>
+        <a class="oc" target="_top" href="../a/" style="--oc:#1a2b5c; --d:1" data-anim>
+          <span class="label">Academic / 文理特進</span>
+          <span class="en">Academic</span>
+          <b>アカデミックコース</b>
+          <p>選択肢を広げて、自分の軸を見つけるフレキシブル教育。</p>
+          <span class="go">View course →</span>
+        </a>
+        <a class="oc" target="_top" href="https://t0124013-eng.github.io/ilagaide/" style="--oc:#12a150; --d:2" data-anim>
+          <span class="label">International Liberal Arts / 国際教養</span>
+          <span class="en">Liberal Arts</span>
+          <b>国際教養コース</b>
+          <p>英語「を」学ぶから、英語「で」探究する世界へ。</p>
+          <span class="go">View course →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap">
+      <span class="label">Sakuragaoka Junior High School</span>
+      <h2><span class="nw">「好き」が見つかると、</span><br><span class="nw">学びはもっと</span><span class="nw">楽しくなる。</span></h2>
+      <p>興味あるものを探して、仲間と挑戦して、自分の可能性に気づく。桜丘中学校の3年間は、未来の自分に近づくための最初の一歩です。</p>
+    </div>
+    <p class="cl-word en" aria-label="Stay curious."><span class="w1">Stay</span> curious<span class="dot">.</span></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="en">Sakuragaoka JHS</p>
+      <address>桜丘中学校・高等学校<br>〒114-8554 東京都北区滝野川1-51-12　TEL 03-3910-6161</address>
+    </div>
+    <nav class="foot-nav" aria-label="フッター">
+      <a href="#concept">Concept</a><a href="#english">English</a>
+      <a href="#years">3 Years</a><a href="#support">Support</a>
+      <a href="#inquiry">Inquiry</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="copy"><span class="label">© Sakuragaoka Junior &amp; Senior High School</span><span class="label">Junior High School</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 写真が無いときはプレースホルダー表示のまま
+  document.querySelectorAll('.ph img').forEach(function(img){
+    img.addEventListener('error', function(){ img.remove(); });
+    if (img.complete && img.naturalWidth === 0) img.remove();
+  });
+
+  // 読み進めバー
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // 数字のカウントアップ
+  function countUp(el){
+    var to = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length;
+    if (reduce) { el.textContent = to.toFixed(dec); return; }
+    var t0 = null, dur = 1400;
+    function step(t){
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (to * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // スクロールで表示
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('[data-count]').forEach(countUp);
+      if (en.target.hasAttribute('data-count')) countUp(en.target);
+      io.unobserve(en.target);
+    });
+  }, {threshold:.18});
+  document.querySelectorAll('[data-anim], .steps, .unit').forEach(function(el){ io.observe(el); });
+})();
+
+
+/* HERO：舞い落ちる桜の花びら。マウスや指の近くでふわりとよける */
+(function(){
+  var cv = document.getElementById('petals'), ctx = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var css = getComputedStyle(document.documentElement);
+  var deep = css.getPropertyValue('--deep').trim(), acc = css.getPropertyValue('--accent').trim();
+  var W, H, dpr, P = [], visible = true, mx = -999, my = -999;
+  var cols = ['#f7a8c4', '#f48fb5', '#fbc7d9', acc];
+
+  function make(top){
+    return {
+      x: Math.random() * W, y: top ? -20 - Math.random() * H * .3 : Math.random() * H,
+      s: 6 + Math.random() * 10, vy: .35 + Math.random() * .7, ph: Math.random() * 6.28,
+      sw: .4 + Math.random() * .9, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .03,
+      flip: Math.random() * 6.28, c: cols[Math.floor(Math.random() * cols.length)], a: .45 + Math.random() * .45, dx: 0
+    };
+  }
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(70, W * H / 16000));
+    P = []; for (var i = 0; i < n; i++) P.push(make(false));
+  }
+  // 花びら1枚（先にくぼみのある形）
+  function petal(p){
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.scale(1, .55 + .45 * Math.abs(Math.cos(p.flip)));
+    var s = p.s;
+    ctx.beginPath();
+    ctx.moveTo(0, s);
+    ctx.bezierCurveTo(s * .9, s * .5, s * .8, -s * .6, s * .18, -s);
+    ctx.lineTo(0, -s * .72);
+    ctx.lineTo(-s * .18, -s);
+    ctx.bezierCurveTo(-s * .8, -s * .6, -s * .9, s * .5, 0, s);
+    ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.fill();
+    ctx.restore();
+  }
+  function step(){
+    ctx.clearRect(0, 0, W, H);
+    P.forEach(function(p, i){
+      p.ph += .02; p.flip += .03; p.rot += p.vr;
+      var ddx = p.x - mx, ddy = p.y - my, d = Math.sqrt(ddx * ddx + ddy * ddy);
+      if (d > 0 && d < 120) { p.dx += ddx / d * .6; }
+      p.dx *= .94;
+      p.x += Math.sin(p.ph) * p.sw + .25 + p.dx;
+      p.y += p.vy;
+      if (p.y > H + 20 || p.x > W + 30) P[i] = make(true);
+      petal(p);
+    });
+    ctx.globalAlpha = 1;
+  }
+  function loop(){
+    if (visible) step();
+    requestAnimationFrame(loop);
+  }
+  cv.parentElement.addEventListener('pointermove', function(e){
+    var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  cv.parentElement.addEventListener('pointerleave', function(){ mx = my = -999; });
+  new IntersectionObserver(function(e){ visible = e[0].isIntersecting; }).observe(cv);
+  addEventListener('resize', size);
+  size();
+  if (reduce) { P.forEach(petal); } else loop();
+})();
+</script>
+</body>
+</html>
