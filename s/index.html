@@ -281,6 +281,11 @@ img{display:block; max-width:100%}
 /* コース・ページ一覧カード：正式名称を全部出し、各単語の頭文字だけ大きく */
 .oc .en.ini{font-size:clamp(17px,1.6vw,22px); line-height:1.05; letter-spacing:.01em}
 .oc .en.ini i{font-style:normal; font-size:2.6em; line-height:.85; letter-spacing:0}
+/* カード裏の頭文字（薄く大きく） */
+.oc{overflow:hidden}
+.oc > *:not(.oc-mark){position:relative; z-index:1}
+.oc-mark{position:absolute; right:.12em; bottom:-.16em; z-index:0; font-family:var(--display); font-weight:850; font-size:clamp(150px,13vw,220px); line-height:1; color:var(--oc); opacity:.08; pointer-events:none; transition:opacity .3s, transform .5s var(--ease)}
+.oc:hover .oc-mark{opacity:.14; transform:translateY(-6px)}
 
 
 /* --- Sコース専用 --- */
@@ -594,13 +599,15 @@ img{display:block; max-width:100%}
         <a class="oc" target="_top" href="../a/" style="--oc:#1a2b5c" data-anim>
           <span class="label">Academic Course / 文理特進</span>
           <span class="en ini" aria-label="Academic"><i>A</i>cademic</span>
+          <span class="oc-mark" aria-hidden="true">A</span>
           <b>アカデミックコース</b>
           <p>一人ひとりが輝くためのフレキシブル教育。選択肢を広げ、自分の軸を見つける桜丘のメインコース。</p>
           <span class="go">View course →</span>
         </a>
         <a class="oc" target="_top" href="https://t0124013-eng.github.io/ilagaide/" style="--oc:#12a150; --d:1" data-anim>
           <span class="label">International Liberal Arts / 国際教養</span>
-          <span class="en ini" aria-label="International Liberal Arts"><i>I</i>nternational <i>L</i>iberal <i>A</i>rts</span>
+          <span class="en ini" aria-label="International Liberal Arts"><i>I</i>nternational Liberal Arts</span>
+          <span class="oc-mark" aria-hidden="true">I</span>
           <b>国際教養コース</b>
           <p>英語「を」学ぶから、英語「で」探究する世界へ。海外探究研修と圧倒的な英語環境。</p>
           <span class="go">View course →</span>
