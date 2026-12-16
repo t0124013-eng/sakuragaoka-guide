@@ -272,6 +272,15 @@ img{display:block; max-width:100%}
 @media (max-width:1000px){.home-link{margin-left:auto}}
 @media (max-width:520px){.site-head .wrap{gap:12px} .logo .en{font-size:21px} .home-link{font-size:11px; padding:5px 8px; letter-spacing:.02em}}
 
+/* 募集要項（PDF）ボタン */
+.pdf-btn{display:inline-flex; align-items:center; gap:12px; padding:10px 18px 10px 14px; background:#fff; color:var(--accent); border:2px solid var(--accent); text-decoration:none; font-weight:900; font-size:15px; line-height:1.3; box-shadow:0 6px 18px rgba(0,0,0,.08); transition:transform .25s var(--ease), background .25s, color .25s}
+.pdf-btn svg{width:26px; height:30px; flex:none}
+.pdf-btn small{display:block; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.12em; opacity:.8}
+.pdf-btn .tag{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; padding:2px 7px; background:var(--accent); color:#fff; margin-left:2px}
+.pdf-btn:hover{transform:translateY(-2px); background:var(--accent); color:#fff}
+.pdf-btn:hover .tag{background:#fff; color:var(--accent)}
+.hero .pdf-btn{margin-top:22px; animation:fadeUp .9s .95s var(--ease) both}
+
 
 /* --- 入口専用 --- */
 .gate{display:flex; min-height:calc(100svh - 64px)}
@@ -297,6 +306,13 @@ img{display:block; max-width:100%}
 .door.j .enter b{background:var(--j); color:#fff}
 .door.h .enter b{background:var(--accent-on-dark); color:var(--deep)}
 .door:hover .enter b{transform:translateX(8px)}
+.door > .door-link{position:absolute; inset:0; z-index:2}
+.door > .door-actions{z-index:3; display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; pointer-events:none}
+.door-actions .pdf-btn{pointer-events:auto; animation:fadeUp .9s 1s var(--ease) both}
+.door.j .pdf-btn{--accent:var(--j-deep)}
+.door.h .pdf-btn{--accent:var(--accent-on-dark); background:transparent; color:var(--on-dark); border-color:var(--accent-on-dark); box-shadow:none}
+.door.h .pdf-btn .tag{color:var(--deep)}
+.door.h .pdf-btn:hover{color:var(--deep)}
 .door .no{position:absolute; top:clamp(20px,3vw,36px); right:clamp(20px,3vw,40px); font-family:var(--display); font-stretch:70%; font-weight:850; font-size:clamp(90px,14vw,210px); line-height:.8; opacity:.08; z-index:0!important}
 @media (max-width:760px){.gate{flex-direction:column} .door{min-height:50svh} .door:hover{flex-grow:1}}
 
@@ -417,7 +433,8 @@ img{display:block; max-width:100%}
 <main id="top">
   <!-- 入口：中学か高校かを選ぶ -->
   <section class="gate" aria-label="中学校・高等学校を選ぶ">
-    <a class="door j" target="_top" href="j/">
+    <div class="door j">
+      <a class="door-link" target="_top" href="j/" aria-label="桜丘中学校のページを見る"></a>
       <canvas id="sprouts" aria-hidden="true"></canvas>
       <span class="no" aria-hidden="true">JHS</span>
       <span class="label">Sakuragaoka Junior High School</span>
@@ -425,9 +442,13 @@ img{display:block; max-width:100%}
       <h2>桜丘中学校</h2>
       <p>学びは「好き」からはじまる。研修旅行や探究、英語、タブレットを使った学びで、学ぶ楽しさを知る3年間。</p>
       <div class="tags"><span><i style="background:var(--j)"></i>英語 週6時間</span><span><i style="background:var(--j)"></i>キャリア教育 文部科学大臣賞</span></div>
-      <span class="enter"><b>→</b>中学校を見る</span>
-    </a>
-    <a class="door h" target="_top" href="h/">
+      <div class="door-actions">
+        <span class="enter"><b>→</b>中学校を見る</span>
+        <a class="pdf-btn" href="pdf/2027_boshu_chugaku.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 1h15l7 7v21H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 1v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 15h12M7 19.5h12M7 24h8" stroke="currentColor" stroke-width="2"/></svg><span><small>APPLICATION GUIDE</small>2027年度 中学校 募集要項 <span class="tag">PDF</span></span></a>
+      </div>
+    </div>
+    <div class="door h">
+      <a class="door-link" target="_top" href="h/" aria-label="桜丘高等学校のページを見る"></a>
       <canvas id="blooms" aria-hidden="true"></canvas>
       <span class="no" aria-hidden="true">SHS</span>
       <span class="label">Sakuragaoka Senior High School</span>
@@ -435,8 +456,11 @@ img{display:block; max-width:100%}
       <h2>桜丘高等学校</h2>
       <p>3つのコースから、自分の未来につながる道を。大学受験のその先、社会で活きる経験を積み重ねる3年間。</p>
       <div class="tags"><span><i style="background:var(--c-s)"></i>スーパーアカデミック</span><span><i style="background:#8aa3e6"></i>アカデミック</span><span><i style="background:var(--c-i)"></i>国際教養</span></div>
-      <span class="enter"><b>→</b>高等学校を見る</span>
-    </a>
+      <div class="door-actions">
+        <span class="enter"><b>→</b>高等学校を見る</span>
+        <a class="pdf-btn" href="pdf/2027_boshu_koko.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 1h15l7 7v21H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 1v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 15h12M7 19.5h12M7 24h8" stroke="currentColor" stroke-width="2"/></svg><span><small>APPLICATION GUIDE</small>2027年度 高等学校 募集要項 <span class="tag">PDF</span></span></a>
+      </div>
+    </div>
   </section>
 
   <!-- ABOUT -->
