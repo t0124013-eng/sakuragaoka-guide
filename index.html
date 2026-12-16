@@ -281,6 +281,10 @@ img{display:block; max-width:100%}
 .pdf-btn:hover .tag{background:#fff; color:var(--accent)}
 .hero .pdf-btn{margin-top:22px; animation:fadeUp .9s .95s var(--ease) both}
 
+/* コース・ページ一覧カード：正式名称を全部出し、各単語の頭文字だけ大きく */
+.oc .en.ini{font-size:clamp(15px,1.3vw,18px); line-height:1.05; letter-spacing:.01em}
+.oc .en.ini i{font-style:normal; font-size:2.6em; line-height:.85; letter-spacing:0}
+
 
 /* --- 入口専用 --- */
 .gate{display:flex; min-height:calc(100svh - 64px)}
@@ -410,6 +414,8 @@ img{display:block; max-width:100%}
 .pages{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
 .pages .oc{padding:22px}
 .pages .oc .en{font-size:clamp(28px,2.8vw,38px)}
+.pages .oc .en.ini{font-size:clamp(12.5px,1vw,15px); overflow-wrap:anywhere}
+@media (max-width:1000px){.pages .oc .en.ini{font-size:clamp(14px,2.2vw,18px)}}
 @media (max-width:1000px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.pages{grid-template-columns:1fr}}
 </style>
@@ -563,35 +569,35 @@ img{display:block; max-width:100%}
       <div class="pages">
         <a class="oc" target="_top" href="j/" style="--oc:#8a1f4f" data-anim>
           <span class="label">Junior High</span>
-          <span class="en">Junior</span>
+          <span class="en ini" aria-label="Junior High School"><i>J</i>unior <i>H</i>igh <i>S</i>chool</span>
           <b>桜丘中学校</b>
           <p>学びは「好き」からはじまる。</p>
           <span class="go">View →</span>
         </a>
         <a class="oc" target="_top" href="h/" style="--oc:#1c1d24; --d:1" data-anim>
           <span class="label">Senior High</span>
-          <span class="en">Senior</span>
+          <span class="en ini" aria-label="Senior High School"><i>S</i>enior <i>H</i>igh <i>S</i>chool</span>
           <b>桜丘高等学校</b>
           <p>3つのコースと、共通の学び。</p>
           <span class="go">View →</span>
         </a>
         <a class="oc" target="_top" href="s/" style="--oc:#9b111e; --d:2" data-anim>
           <span class="label">難関選抜</span>
-          <span class="en">Super</span>
+          <span class="en ini" aria-label="Super Academic"><i>S</i>uper <i>A</i>cademic</span>
           <b>スーパーアカデミック</b>
           <p>合格は、ゴールではなく通過点。</p>
           <span class="go">View →</span>
         </a>
         <a class="oc" target="_top" href="a/" style="--oc:#1a2b5c; --d:3" data-anim>
           <span class="label">文理特進</span>
-          <span class="en">Academic</span>
+          <span class="en ini" aria-label="Academic"><i>A</i>cademic</span>
           <b>アカデミック</b>
           <p>進路は、絞るのではなく広げる。</p>
           <span class="go">View →</span>
         </a>
         <a class="oc" target="_top" href="https://t0124013-eng.github.io/ilagaide/" style="--oc:#12a150; --d:4" data-anim>
           <span class="label">国際教養</span>
-          <span class="en">Liberal</span>
+          <span class="en ini" aria-label="International Liberal Arts"><i>I</i>nternational <i>L</i>iberal <i>A</i>rts</span>
           <b>国際教養</b>
           <p>英語「で」探究する世界へ。</p>
           <span class="go">View →</span>
