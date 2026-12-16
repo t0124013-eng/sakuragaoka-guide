@@ -269,6 +269,15 @@ img{display:block; max-width:100%}
 @media (max-width:1000px){.home-link{margin-left:auto}}
 @media (max-width:520px){.site-head .wrap{gap:12px} .logo .en{font-size:21px} .home-link{font-size:11px; padding:5px 8px; letter-spacing:.02em}}
 
+/* 募集要項（PDF）ボタン */
+.pdf-btn{display:inline-flex; align-items:center; gap:12px; padding:10px 18px 10px 14px; background:#fff; color:var(--accent); border:2px solid var(--accent); text-decoration:none; font-weight:900; font-size:15px; line-height:1.3; box-shadow:0 6px 18px rgba(0,0,0,.08); transition:transform .25s var(--ease), background .25s, color .25s}
+.pdf-btn svg{width:26px; height:30px; flex:none}
+.pdf-btn small{display:block; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.12em; opacity:.8}
+.pdf-btn .tag{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; padding:2px 7px; background:var(--accent); color:#fff; margin-left:2px}
+.pdf-btn:hover{transform:translateY(-2px); background:var(--accent); color:#fff}
+.pdf-btn:hover .tag{background:#fff; color:var(--accent)}
+.hero .pdf-btn{margin-top:22px; animation:fadeUp .9s .95s var(--ease) both}
+
 
 /* --- Sコース専用 --- */
 .hero .summit{position:absolute; z-index:1; font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent); pointer-events:none; transform:translate(14px,-50%); white-space:nowrap; opacity:0; transition:opacity .6s; background:var(--hero-bg); padding:2px 6px}
