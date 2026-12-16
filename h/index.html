@@ -283,6 +283,11 @@ img{display:block; max-width:100%}
 /* コース・ページ一覧カード：正式名称を全部出し、各単語の頭文字だけ大きく */
 .oc .en.ini{font-size:clamp(17px,1.6vw,22px); line-height:1.05; letter-spacing:.01em}
 .oc .en.ini i{font-style:normal; font-size:2.6em; line-height:.85; letter-spacing:0}
+/* カード裏の頭文字（薄く大きく） */
+.oc{overflow:hidden}
+.oc > *:not(.oc-mark){position:relative; z-index:1}
+.oc-mark{position:absolute; right:.12em; bottom:-.16em; z-index:0; font-family:var(--display); font-weight:850; font-size:clamp(150px,13vw,220px); line-height:1; color:var(--oc); opacity:.08; pointer-events:none; transition:opacity .3s, transform .5s var(--ease)}
+.oc:hover .oc-mark{opacity:.14; transform:translateY(-6px)}
 
 
 /* --- 高校専用 --- */
