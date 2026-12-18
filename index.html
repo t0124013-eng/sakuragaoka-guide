@@ -295,6 +295,12 @@ img{display:block; max-width:100%}
   .hero .catch, .hero .peak-note{position:relative; z-index:2; text-shadow:0 0 3px var(--hero-bg),0 0 6px var(--hero-bg),0 0 10px var(--hero-bg),0 0 14px var(--hero-bg)}
 }
 
+/* ヒーロー：入試の外部リンク */
+.ext-links{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; animation:fadeUp .9s 1.05s var(--ease) both}
+.ext-links a{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px}
+.ext-links a:hover{opacity:.7}
+.ext-links .ext{width:13px; height:13px}
+
 
 /* --- 入口専用 --- */
 .gate{display:flex; min-height:calc(100svh - 64px)}
@@ -327,6 +333,22 @@ img{display:block; max-width:100%}
 .door.h .pdf-btn{--accent:var(--accent-on-dark); background:transparent; color:var(--on-dark); border-color:var(--accent-on-dark); box-shadow:none}
 .door.h .pdf-btn .tag{color:var(--deep)}
 .door.h .pdf-btn:hover{color:var(--deep)}
+/* 入試・出願 */
+.ents{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.ent{padding:28px 28px 18px; border:1px solid var(--line); background:#fff}
+.ent.j{--ec:var(--j-deep); background:var(--j-bg); border-color:#f6d3e1}
+.ent.h{--ec:var(--accent-on-dark); background:var(--deep); color:var(--on-dark); border-color:var(--deep)}
+.ent-head{margin-bottom:10px}
+.ent-head .label{color:var(--ec)}
+.ent-head h3{font-size:22px; font-weight:900; margin-top:4px}
+.ent-row{position:relative; display:grid; grid-template-columns:110px 1fr 20px; grid-template-rows:auto auto; column-gap:12px; align-items:center; padding:16px 2px; border-top:1px solid color-mix(in srgb, currentColor 16%, transparent); color:inherit; text-decoration:none; transition:padding .25s var(--ease)}
+.ent-row .ent-en{grid-row:1 / 3; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ec)}
+.ent-row b{font-size:16.5px; font-weight:900; line-height:1.4}
+.ent-row small{grid-column:2; font-size:12px; opacity:.65}
+.ent-row .ext{grid-column:3; grid-row:1 / 3; width:16px; height:16px; color:var(--ec)}
+.ent-row:hover{padding-left:10px}
+.ent-row:hover b{text-decoration:underline; text-underline-offset:4px}
+@media (max-width:760px){.ents{grid-template-columns:1fr} .ent{padding:22px 18px 10px} .ent-row{grid-template-columns:84px 1fr 18px}}
 .door .no{position:absolute; top:clamp(20px,3vw,36px); right:clamp(20px,3vw,40px); font-family:var(--display); font-stretch:70%; font-weight:850; font-size:clamp(90px,14vw,210px); line-height:.8; opacity:.08; z-index:0!important}
 @media (max-width:760px){.gate{flex-direction:column} .door{min-height:50svh} .door:hover{flex-grow:1}}
 
@@ -439,6 +461,7 @@ img{display:block; max-width:100%}
     <nav class="nav" aria-label="ページ内">
       <a target="_top" href="j/">中学校</a>
       <a target="_top" href="h/">高等学校</a>
+      <a href="#entry">入試・出願</a>
       <a href="#about">学校について</a>
       <a href="#access">通学時間</a>
       <a href="#pages">ページ一覧</a>
@@ -480,6 +503,34 @@ img{display:block; max-width:100%}
   </section>
 
   <!-- ABOUT -->
+  <!-- ENTRY：入試・出願（外部サイトへのリンク） -->
+  <section class="block" id="entry">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-anim="left"><span class="label">Admissions</span><h2 class="en">Entry</h2></div>
+        <div data-anim>
+          <h2 class="ja">入試・出願のご案内</h2>
+          <p>説明会の予約、WEB出願、合格発表（合否照会）は、それぞれの専用サイトで行います。リンクは別のタブで開きます。</p>
+        </div>
+      </div>
+      <div class="ents">
+        <div class="ent j" data-anim>
+          <div class="ent-head"><span class="label">Junior High School</span><h3>桜丘中学校</h3></div>
+          <a class="ent-row" href="pdf/2027_boshu_chugaku.pdf" target="_blank" rel="noopener"><span class="ent-en">Guide</span><b>2027年度 募集要項（PDF）</b><small>PDFで開きます</small><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="ent-row" href="https://mirai-compass.net/usr/sakuraj/event/evtIndex.jsf" target="_blank" rel="noopener"><span class="ent-en">Event</span><b>説明会・イベント予約</b><small>miraicompass（別タブで開きます）</small><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="ent-row" href="https://mirai-compass.net/usr/sakuraj/common/login.jsf" target="_blank" rel="noopener"><span class="ent-en">Application</span><b>WEB出願</b><small>miraicompass（別タブで開きます）</small><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="ent-row" href="https://go-pass.net/sakuraj" target="_blank" rel="noopener"><span class="ent-en">Results</span><b>合格発表（合否照会）</b><small>合否照会システム（別タブで開きます）</small><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+        <div class="ent h" data-anim style="--d:1">
+          <div class="ent-head"><span class="label">Senior High School</span><h3>桜丘高等学校</h3></div>
+          <a class="ent-row" href="pdf/2027_boshu_koko.pdf" target="_blank" rel="noopener"><span class="ent-en">Guide</span><b>2027年度 募集要項（PDF）</b><small>PDFで開きます</small><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="ent-row" href="https://mirai-compass.net/usr/sakurah/common/login.jsf" target="_blank" rel="noopener"><span class="ent-en">Application</span><b>WEB出願</b><small>miraicompass（別タブで開きます）</small><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="ent-row" href="https://go-pass.net/sakurah" target="_blank" rel="noopener"><span class="ent-en">Results</span><b>合格発表（合否照会）</b><small>合否照会システム（別タブで開きます）</small><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="about">
     <div class="wrap">
       <div class="sec-head">
