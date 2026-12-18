@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>桜丘高等学校</title>
 <meta name="claude:search" content="桜丘高等学校の概要ページ。3色の道が分かれていくアニメーションを背景に、3つのコースの比較、全コース共通の学び、学習サポート、大学合格実績、スクールライフ、よくある質問を縦スクロールで紹介する学校案内のランディングページ。">
-<meta name="description" content="桜丘高等学校。スーパーアカデミック・アカデミック・国際教養の3コース。朝7時15分から20時まで使える学習室、約120の長期休暇無料講習、生徒1名に教員2名の受験サポート。">
+<meta name="description" content="桜丘高等学校。スーパーアカデミック・アカデミック・国際教養の3コース。朝7時30分から20時まで使える自習室、約120の長期休暇無料講習、生徒1名に教員2名の受験サポート。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -289,6 +289,11 @@ img{display:block; max-width:100%}
 .oc-mark{position:absolute; right:.12em; bottom:-.16em; z-index:0; font-family:var(--display); font-weight:850; font-size:clamp(150px,13vw,220px); line-height:1; color:var(--oc); opacity:.08; pointer-events:none; transition:opacity .3s, transform .5s var(--ease)}
 .oc:hover .oc-mark{opacity:.14; transform:translateY(-6px)}
 
+/* スマホ：ヒーローの説明文が背景の線（点線・枝分かれの線）と重ならないよう、文字の周りを背景色でふちどる */
+@media (max-width:760px){
+  .hero .catch, .hero .peak-note{position:relative; z-index:2; text-shadow:0 0 3px var(--hero-bg),0 0 6px var(--hero-bg),0 0 10px var(--hero-bg),0 0 14px var(--hero-bg)}
+}
+
 
 /* --- 高校専用 --- */
 .peak-note{font-size:14.5px; color:var(--sub); margin-top:14px; max-width:40em; animation:fadeUp .9s 1s var(--ease) both}
@@ -315,6 +320,7 @@ img{display:block; max-width:100%}
 .course .top{padding:26px 26px 20px; display:flex; flex-direction:column; gap:8px}
 .course .tag{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; color:var(--c); text-transform:uppercase}
 .course .en{font-size:clamp(38px,4.2vw,56px); color:var(--c)}
+.course.i .en{font-size:clamp(28px,2.9vw,40px); line-height:1.02; padding-top:.12em}
 .course h3{font-size:20px; font-weight:900}
 .course .cp{font-size:14px; color:var(--sub); line-height:var(--lh-small)}
 .course .tg{display:flex; flex-wrap:wrap; gap:6px; padding:0 26px}
@@ -434,7 +440,7 @@ img{display:block; max-width:100%}
         <span class="ln"><span>Path<span class="dot">.</span></span></span>
       </h1>
       <p class="catch">3つのコースから、<br><span class="hl">自分の未来</span>につながる道を。</p>
-      <p class="peak-note">大学受験のその先、社会に出たときに活かせる経験を積み重ねながら、自分の将来像を描く3年間。<br>目指す進路に合わせて、3つのコースから学び方を選べます。</p>
+      <p class="peak-note">大学受験のその先、社会に出たときに活かせる経験を積み重ねながら、<br>自分の将来像を描く3年間。<br>目指す進路に合わせて、3つのコースから学び方を選べます。</p>
       <div class="hero-badges">
         <span class="chip fill">桜丘高等学校</span>
         <span class="chip cs"><i></i>スーパーアカデミック</span>
@@ -535,7 +541,7 @@ img{display:block; max-width:100%}
         <a class="course i" target="_top" href="https://t0124013-eng.github.io/ilagaide/" data-anim style="--d:2">
           <div class="top">
             <span class="tag">International Liberal Arts / 国際教養</span>
-            <span class="en">Liberal<br>Arts</span>
+            <span class="en">International<br>Liberal Arts</span>
             <h3>国際教養コース</h3>
             <p class="cp">英語「を」学ぶから、英語「で」探究する世界へ。2026年度開設のコース。</p>
           </div>
@@ -556,7 +562,7 @@ img{display:block; max-width:100%}
               <th scope="col">比べてみる</th>
               <th scope="col" style="--c:var(--c-s)"><small>Super Academic</small>スーパーアカデミック</th>
               <th scope="col" style="--c:var(--c-a)"><small>Academic</small>アカデミック</th>
-              <th scope="col" style="--c:var(--c-i)"><small>Liberal Arts</small>国際教養</th>
+              <th scope="col" style="--c:var(--c-i)"><small>International Liberal Arts</small>国際教養</th>
             </tr>
           </thead>
           <tbody>
@@ -612,7 +618,7 @@ img{display:block; max-width:100%}
       </div>
 
       <div class="day">
-        <div data-anim><span class="t">7:15<small>〜20:00</small></span><b>学習室</b><span>私語厳禁の自習室と、複数で学び合う教え合い学習室。朝7時15分から夜20時まで使えます。</span></div>
+        <div data-anim><span class="t">7:30<small>〜20:00</small></span><b>自習室</b><span>私語厳禁の自習室と、複数で学び合う教え合い学習室。朝7時30分から夜20時まで使えます。</span></div>
         <div data-anim style="--d:1"><span class="t">Tutor</span><b>OB・OGチューター</b><span>卒業生のチューターが常駐。東京大学など難関大学の現役大学生が、学習法の指導やイベントも行います。</span></div>
         <div data-anim style="--d:2"><span class="t">120</span><b>長期休暇の無料講習</b><span>約120の講座から、自分に必要な内容を選んで受講。得意を伸ばす生徒も、苦手を克服する生徒も。</span></div>
         <div data-anim style="--d:3"><span class="t">Notes</span><b>SSノート</b><span>高校では大学入試からの逆算で、目標達成までのスケジュールを自分で管理。担任とのやりとりにも使います。</span></div>
@@ -648,10 +654,10 @@ img{display:block; max-width:100%}
       </div>
 
       <div class="res">
-        <div class="rc hl" data-anim><span class="label">国公立大学</span><span class="n"><span data-count="39">39</span><small>名</small></span><ul><li>北海道大学 2・東北大学 2</li><li>九州大学 1・東京都立大学</li><li>千葉大学・埼玉大学 ほか</li></ul></div>
+        <div class="rc hl" data-anim><span class="label">国公立大学</span><span class="n"><span data-count="39">39</span><small>名</small></span><ul><li>北海道大学 2・東北大学 2</li><li>九州大学 1・東京都立大学 1</li><li>千葉大学 1・埼玉大学 4 ほか</li></ul></div>
         <div class="rc" data-anim style="--d:1"><span class="label">早慶上理</span><span class="n"><span data-count="45">45</span><small>名</small></span><ul><li>早稲田大学 9・慶應義塾大学 3</li><li>上智大学 12</li><li>東京理科大学 21</li></ul></div>
-        <div class="rc" data-anim style="--d:2"><span class="label">GMARCH</span><span class="n"><span data-count="131">131</span><small>名</small></span><ul><li>法政大学 48・立教大学 26</li><li>学習院大学 19・明治大学 17</li><li>中央大学 17・青山学院大学 4</li></ul></div>
-        <div class="rc" data-anim style="--d:3"><span class="label">日東駒専</span><span class="n"><span data-count="98">98</span><small>名</small></span><ul><li>東洋大学 41・日本大学 39</li><li>専修大学 12</li><li>駒澤大学 6</li></ul></div>
+        <div class="rc" data-anim style="--d:2"><span class="label">GMARCH</span><span class="n"><span data-count="131">131</span><small>名</small></span><ul><li>学習院大学 19・明治大学 17</li><li>青山学院大学 4・立教大学 26</li><li>中央大学 17・法政大学 48</li></ul></div>
+        <div class="rc" data-anim style="--d:3"><span class="label">日東駒専</span><span class="n"><span data-count="98">98</span><small>名</small></span><ul><li>日本大学 39・東洋大学 41</li><li>駒澤大学 6</li><li>専修大学 12</li></ul></div>
       </div>
       <p class="res-note">※ 2026年春・現役生のみ・学校全体の合格者数。このほか上位私大74名、防衛医科大学校・国立看護大学校に各1名が合格しています。</p>
 
@@ -707,9 +713,9 @@ img{display:block; max-width:100%}
       </div>
       <div class="faq">
         <details><summary><span class="q">Q</span>3つのコースは、どう選べばいいですか？</summary><p class="a">目指す進路と学び方で選びます。難関国立大学・医歯薬・早慶上理を目指すならスーパーアカデミック、進路をこれから広げたいならアカデミック、英語を武器に探究したいなら国際教養が合っています。迷ったときは、説明会や個別相談でお気軽にご相談ください。</p></details>
-        <details><summary><span class="q">Q</span>学習室は何時まで使えますか？</summary><p class="a">朝7時15分から夜20時まで使えます。私語厳禁の自習室と、複数で学び合う教え合い学習室があり、常駐している卒業生のチューターに質問や相談もできます。</p></details>
-        <details><summary><span class="q">Q</span>塾に通わなくても大丈夫ですか？</summary><p class="a">長期休暇には約120の無料講習を開講し、放課後はチューターに質問できる学習室があります。受験指導は全教員で行い、推薦入試では生徒1名に教員2名で書類添削や面接対策まで支援します。</p></details>
-        <details><summary><span class="q">Q</span>タブレットは使いますか？</summary><p class="a">1人1台のタブレットを授業・HR・部活動などで使います。桜丘は2014年に全国に先駆けて導入し、日本e-Learning大賞 文部科学大臣賞を受賞しています。</p></details>
+        <details><summary><span class="q">Q</span>自習室は何時まで使えますか？</summary><p class="a">朝7時30分から夜20時まで使えます。私語厳禁の自習室と、複数で学び合う教え合い学習室があり、常駐している卒業生のチューターに質問や相談もできます。</p></details>
+        <details><summary><span class="q">Q</span>塾に通わなくても大丈夫ですか？</summary><p class="a">長期休暇には約120の無料講習を開講し、放課後はチューターに質問できる自習室があります。受験指導は全教員で行い、推薦入試では生徒1名に教員2名で書類添削や面接対策まで支援します。</p></details>
+        <details><summary><span class="q">Q</span>タブレットは使いますか？</summary><p class="a">1人1台のiPadを授業・HR・部活動などで使います。桜丘は2014年に全国に先駆けて導入し、日本e-Learning大賞 文部科学大臣賞を受賞しています。</p></details>
         <details><summary><span class="q">Q</span>留学や海外研修はありますか？</summary><p class="a">アメリカ・オーストラリアにある姉妹校への長期留学を中心に、さまざまな海外プログラムがあります。国際教養コースでは、フィリピン・カンボジアでの海外探究研修を行います。</p></details>
       </div>
     </div>
