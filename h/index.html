@@ -294,6 +294,12 @@ img{display:block; max-width:100%}
   .hero .catch, .hero .peak-note{position:relative; z-index:2; text-shadow:0 0 3px var(--hero-bg),0 0 6px var(--hero-bg),0 0 10px var(--hero-bg),0 0 14px var(--hero-bg)}
 }
 
+/* ヒーロー：入試の外部リンク */
+.ext-links{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; animation:fadeUp .9s 1.05s var(--ease) both}
+.ext-links a{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px}
+.ext-links a:hover{opacity:.7}
+.ext-links .ext{width:13px; height:13px}
+
 
 /* --- 高校専用 --- */
 .peak-note{font-size:14.5px; color:var(--sub); margin-top:14px; max-width:40em; animation:fadeUp .9s 1s var(--ease) both}
@@ -448,6 +454,7 @@ img{display:block; max-width:100%}
         <span class="chip ci"><i></i>国際教養</span>
       </div>
       <a class="pdf-btn" href="../pdf/2027_boshu_koko.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 1h15l7 7v21H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 1v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 15h12M7 19.5h12M7 24h8" stroke="currentColor" stroke-width="2"/></svg><span><small>APPLICATION GUIDE</small>2027年度 高等学校 募集要項 <span class="tag">PDF</span></span></a>
+      <div class="ext-links"><a href="https://mirai-compass.net/usr/sakurah/common/login.jsf" target="_blank" rel="noopener">WEB出願<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="https://go-pass.net/sakurah" target="_blank" rel="noopener">合格発表（合否照会）<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
       <div class="scroll-cue"><i></i><span class="label">Scroll</span></div>
     </div>
   </section>
