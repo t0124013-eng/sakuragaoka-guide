@@ -288,6 +288,11 @@ img{display:block; max-width:100%}
 .oc-mark{position:absolute; right:.12em; bottom:-.16em; z-index:0; font-family:var(--display); font-weight:850; font-size:clamp(150px,13vw,220px); line-height:1; color:var(--oc); opacity:.08; pointer-events:none; transition:opacity .3s, transform .5s var(--ease)}
 .oc:hover .oc-mark{opacity:.14; transform:translateY(-6px)}
 
+/* スマホ：ヒーローの説明文が背景の線（点線・枝分かれの線）と重ならないよう、文字の周りを背景色でふちどる */
+@media (max-width:760px){
+  .hero .catch, .hero .peak-note{position:relative; z-index:2; text-shadow:0 0 3px var(--hero-bg),0 0 6px var(--hero-bg),0 0 10px var(--hero-bg),0 0 14px var(--hero-bg)}
+}
+
 
 /* --- 中学専用 --- */
 .peak-note{font-size:14.5px; color:var(--sub); margin-top:14px; max-width:40em; animation:fadeUp .9s 1s var(--ease) both}
@@ -330,7 +335,7 @@ img{display:block; max-width:100%}
 @media (max-width:640px){.trips{grid-template-columns:1fr}}
 
 /* 受賞 */
-.awards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:56px}
+.awards{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:12px; margin-bottom:56px}
 .aw{border-top:3px solid var(--accent); padding:18px 4px 0; display:flex; flex-direction:column; gap:4px}
 .aw b{font-size:clamp(17px,1.9vw,21px); font-weight:900; color:var(--deep); line-height:1.4}
 .aw span{font-size:13px; color:var(--sub)}
@@ -469,7 +474,7 @@ img{display:block; max-width:100%}
         <div class="yr" data-anim>
           <span class="g">01<small>中1</small></span>
           <h3>学ぶ楽しさを知る</h3>
-          <p>学ぶことの楽しさを感じながら、生活リズムを整える1年。宿泊研修では仲間とアクティビティに挑戦し、コミュニケーションの大切さを学びます。</p>
+          <p>学ぶことの楽しさを感じながら、生活リズムを整える1年。宿泊研修では仲間とプレゼン作成に挑戦し、コミュニケーションの大切さを学びます。</p>
           <div class="ev"><span>宿泊研修</span><span>アフタースクールレッスン</span></div>
         </div>
         <div class="yr" data-anim style="--d:1">
@@ -510,9 +515,8 @@ img{display:block; max-width:100%}
       </div>
 
       <div class="awards">
-        <div class="aw" data-anim><b>文部科学大臣賞</b><span>第17回 キャリア教育優良校</span></div>
+        <div class="aw aw-wide" data-anim><b>文部科学大臣賞</b><span>第17回 キャリア教育優良校</span><span>日本e-Learning大賞（ICT教育）</span></div>
         <div class="aw" data-anim style="--d:1"><b>ユネスコスクール</b><span>認定校</span></div>
-        <div class="aw" data-anim style="--d:2"><b>文部科学大臣賞</b><span>日本e-Learning大賞（ICT教育）</span></div>
       </div>
 
       <div class="feats">
@@ -541,8 +545,8 @@ img{display:block; max-width:100%}
           <div class="ph" data-ph="img/j-aigrow.jpg"><img src="../img/j-aigrow.jpg" alt="中庭に立つ生徒"></div>
           <span class="num-tag">04</span>
           <span class="sub">Ai GROW</span>
-          <h3>Ai GROW（自己分析）</h3>
-          <p>定期的な自己分析で、自分の心の変化を知ることができます。さまざまな取り組みを通してどんな変化があったのかを確かめ、データに基づいて学びを改善していきます。</p>
+          <h3>非認知能力測定</h3>
+          <p>専門のAIアセスメントツール（AiGrow）を活用し、数値化しづらい「非認知能力」を可視化します。行事の後に測定を行うことで、経験を通じた生徒一人ひとりの成長をしっかりと実感できます。</p>
         </article>
       </div>
 
@@ -597,7 +601,7 @@ img{display:block; max-width:100%}
         <p>中3では希望者が海外研修に参加できます。英語力だけでなく、現地の人たちとの交流を通して将来の視野を広げます。</p>
         <div class="trips">
           <div><span class="where">Australia</span><b>オーストラリア研修</b><span>ケアンズの姉妹校で約10日間。バディと一緒に授業を受け、ホームステイで英語での自己表現に挑戦します。</span></div>
-          <div><span class="where">Cebu</span><b>セブ英語研修</b><span>毎日6時間の個人レッスンと2時間のグループレッスン。ボランティアや自然保護区の探訪も英語で体験します。</span></div>
+          <div><span class="where">Manila</span><b>マニラ英語研修</b><span>約2週間。毎日6時間の個人レッスンと2時間のグループレッスン。ボランティアや自然保護区の探訪も英語で体験します。</span></div>
         </div>
       </div>
 
@@ -629,16 +633,16 @@ img{display:block; max-width:100%}
       </div>
 
       <div class="day">
-        <div data-anim><span class="t">7:30</span><b>朝から使える学習室</b><span>私語厳禁の自習室と、複数で学び合う教え合い学習室。部活の前後にも使えます。</span></div>
-        <div data-anim style="--d:1"><span class="t">After</span><b>OB・OGチューター</b><span>放課後の学習施設には卒業生のチューターが常駐。分からないことをその場で相談できます。</span></div>
-        <div data-anim style="--d:2"><span class="t">Home</span><b>SSノート・カテガク</b><span>学習手帳「SSノート」で計画と学習時間を記録。中学のみの「家庭学習帳（カテガク）」で毎日の学習習慣と記述力を育てます。</span></div>
+        <div data-anim><span class="t">7:30</span><b>朝から使える自習室</b><span>私語厳禁の自習室と、複数で学び合う教え合い学習室。部活の前後にも使えます。</span></div>
+        <div data-anim style="--d:1"><span class="t">After</span><b>卒業生・現役大学生のチューター</b><span>放課後の学習施設には卒業生や現役大学生のチューターが常駐。分からないことをその場で相談できます。</span></div>
+        <div data-anim style="--d:2"><span class="t">Home</span><b>SSノート・カテガク</b><span>学習手帳「SSノート」で計画と学習時間を記録。中学のみの「家庭学習帳（カテガク）」で毎日の学習習慣と自習力を育てます。</span></div>
         <div data-anim style="--d:3"><span class="t">Break</span><b>長期休暇無料講習</b><span>興味・関心に合わせて、複数の講座から選んで受講。休みの間も学習リズムを崩しません。</span></div>
       </div>
 
       <div class="band" data-anim>
         <span class="label">School × Home</span>
         <h3>学校と家庭をつなぐ、毎日の記録。</h3>
-        <p>SSノートには「To Doリスト」「教科ごとの学習時間」「今日のひと言」を書き、定期的に保護者の方にも確認していただきます。家庭学習帳の日記では、言葉では伝えにくい気持ちも担任の先生に伝えられます。</p>
+        <p>SSノートには「To Doリスト」「教科ごとの学習時間」「今日のひと言」を書き、定期的に保護者の方にも確認していただきます。「今日のひと言」では、言葉では伝えにくい気持ちも担任の先生に伝えられます。</p>
       </div>
     </div>
   </section>
@@ -652,10 +656,10 @@ img{display:block; max-width:100%}
       </div>
       <div class="faq">
         <details><summary><span class="q">Q</span>英語が苦手でも大丈夫ですか？</summary><p class="a">大丈夫です。中1は週1回、放課後にネイティブの先生とアクティビティを通して英語を楽しむアフタースクールレッスンがあります。年3回の「英検Week」では授業内で検定対策を行い、スコアの伸びを記録しながら少しずつ力をつけていきます。</p></details>
-        <details><summary><span class="q">Q</span>タブレットは何に使いますか？</summary><p class="a">授業・HR・部活動のほか、家庭での予習・復習や宿題の提出にも使います。あわせてネット・リテラシー講習会で、SNSで発信する責任や危険性についても学びます。</p></details>
-        <details><summary><span class="q">Q</span>勉強の習慣はどうやって身につけますか？</summary><p class="a">学習手帳「SSノート」で毎日の計画と学習時間を記録し、中学のみの「家庭学習帳（カテガク）」で自分に必要な学習に毎日取り組みます。学習室は朝7時30分から使え、放課後は卒業生のチューターに質問もできます。</p></details>
-        <details><summary><span class="q">Q</span>研修旅行はどこへ行きますか？</summary><p class="a">中1は宿泊研修、中2は広島研修、中3は探究研修に全員で参加します。中3では希望者がオーストラリア研修やセブ英語研修に参加することもできます。</p></details>
-        <details><summary><span class="q">Q</span>高校ではどのコースに進めますか？</summary><p class="a">中3の進路探究で自分の将来と大学の学問を考えながら、高校のコースを選びます。高校にはスーパーアカデミックコース、アカデミックコース、国際教養コースがあります。</p></details>
+        <details><summary><span class="q">Q</span>タブレットは何に使いますか？</summary><p class="a">授業・HR・部活動のほか、家庭での予習・復習や宿題の提出にも使います。<br>あわせてネット・リテラシー講習会で、SNSで発信する責任や危険性についても学びます。</p></details>
+        <details><summary><span class="q">Q</span>勉強の習慣はどうやって身につけますか？</summary><p class="a">学習手帳「SSノート」で毎日の計画と学習時間を記録し、中学のみの「家庭学習帳（カテガク）」で自分に必要な学習に毎日取り組みます。<br>自習室は朝7時30分から使え、<br>放課後は現役大学生のチューターに質問もできます。</p></details>
+        <details><summary><span class="q">Q</span>研修旅行はどこへ行きますか？</summary><p class="a">中1は千葉での宿泊研修、中2は広島研修、中3は鹿児島での探究研修に全員で参加します。<br>中3では希望者がオーストラリア研修やマニラ英語研修に参加することもできます。</p></details>
+        <details><summary><span class="q">Q</span>高校ではどのコースに進めますか？</summary><p class="a">中3の進路探究で自分の将来と大学の学問を考えながら、高校のコースを選びます。高校にはスーパーアカデミックコース、アカデミックコース、インターナショナルリベラルアーツコースがあります。</p></details>
       </div>
     </div>
   </section>
@@ -701,7 +705,7 @@ img{display:block; max-width:100%}
     <div class="wrap">
       <span class="label">Sakuragaoka Junior High School</span>
       <h2><span class="nw">「好き」が見つかると、</span><br><span class="nw">学びはもっと</span><span class="nw">楽しくなる。</span></h2>
-      <p>興味あるものを探して、仲間と挑戦して、自分の可能性に気づく。桜丘中学校の3年間は、未来の自分に近づくための最初の一歩です。</p>
+      <p>興味あるものを探して、仲間と挑戦して、自分の可能性に気づく。<br>桜丘中学校の3年間は、未来の自分に近づくための最初の一歩です。</p>
     </div>
     <p class="cl-word en" aria-label="Stay curious."><span class="w1">Stay</span> curious<span class="dot">.</span></p>
   </section>
