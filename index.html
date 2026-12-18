@@ -290,6 +290,11 @@ img{display:block; max-width:100%}
 .oc-mark{position:absolute; right:.12em; bottom:-.16em; z-index:0; font-family:var(--display); font-weight:850; font-size:clamp(150px,13vw,220px); line-height:1; color:var(--oc); opacity:.08; pointer-events:none; transition:opacity .3s, transform .5s var(--ease)}
 .oc:hover .oc-mark{opacity:.14; transform:translateY(-6px)}
 
+/* スマホ：ヒーローの説明文が背景の線（点線・枝分かれの線）と重ならないよう、文字の周りを背景色でふちどる */
+@media (max-width:760px){
+  .hero .catch, .hero .peak-note{position:relative; z-index:2; text-shadow:0 0 3px var(--hero-bg),0 0 6px var(--hero-bg),0 0 10px var(--hero-bg),0 0 14px var(--hero-bg)}
+}
+
 
 /* --- 入口専用 --- */
 .gate{display:flex; min-height:calc(100svh - 64px)}
@@ -517,7 +522,7 @@ img{display:block; max-width:100%}
         <div data-anim="left"><span class="label">Access</span><h2 class="en">Access</h2></div>
         <div data-anim>
           <h2 class="ja">最寄り駅から、<br>桜丘まで何分？</h2>
-          <p>最寄り駅を入れると、学校までの移動時間の目安と、主な乗り方を表示します。JR・東京メトロ南北線「王子」駅、都営三田線「西巣鴨」駅、都電荒川線「滝野川一丁目」停留場から歩いてすぐです。</p>
+          <p>最寄り駅を入れると、学校までの移動時間の目安と、主な乗り換えを表示します。JR・東京メトロ南北線「王子」駅、都営三田線「西巣鴨」駅、都電荒川線「滝野川一丁目」停留場から歩いてすぐです。</p>
         </div>
       </div>
 
