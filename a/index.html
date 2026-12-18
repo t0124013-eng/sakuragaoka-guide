@@ -287,6 +287,11 @@ img{display:block; max-width:100%}
 .oc-mark{position:absolute; right:.12em; bottom:-.16em; z-index:0; font-family:var(--display); font-weight:850; font-size:clamp(150px,13vw,220px); line-height:1; color:var(--oc); opacity:.08; pointer-events:none; transition:opacity .3s, transform .5s var(--ease)}
 .oc:hover .oc-mark{opacity:.14; transform:translateY(-6px)}
 
+/* スマホ：ヒーローの説明文が背景の線（点線・枝分かれの線）と重ならないよう、文字の周りを背景色でふちどる */
+@media (max-width:760px){
+  .hero .catch, .hero .peak-note{position:relative; z-index:2; text-shadow:0 0 3px var(--hero-bg),0 0 6px var(--hero-bg),0 0 10px var(--hero-bg),0 0 14px var(--hero-bg)}
+}
+
 
 /* --- Aコース専用 --- */
 .peak-note{font-size:14.5px; color:var(--sub); margin-top:14px; max-width:34em; animation:fadeUp .9s 1s var(--ease) both}
@@ -383,7 +388,7 @@ img{display:block; max-width:100%}
         <span class="ln"><span>Axis<span class="dot">.</span></span></span>
       </h1>
       <p class="catch">進路は、<span class="strike">絞る</span>のではなく<br><span class="hl">広げる</span>。</p>
-      <p class="peak-note">一人ひとりが輝くためのフレキシブル教育。<br>選択肢を広げた先で、自分の軸を見つける。桜丘のメインコースです。</p>
+      <p class="peak-note">一人ひとりが輝くためのフレキシブル教育。<br>選択肢を広げた先で、自分の軸を見つける。<br>桜丘のメインコースです。</p>
       <div class="hero-badges">
         <span class="chip fill">アカデミックコース</span>
         <span class="chip"><i></i>国公立大学</span>
@@ -592,10 +597,10 @@ img{display:block; max-width:100%}
       </div>
 
       <div class="res">
-        <div class="rc hl" data-anim><span class="label">GMARCH</span><span class="n"><span data-count="131">131</span><small>名</small></span><ul><li>法政大学 48・立教大学 26</li><li>学習院大学 19・明治大学 17</li><li>中央大学 17・青山学院大学 4</li></ul></div>
-        <div class="rc" data-anim style="--d:1"><span class="label">早慶上理</span><span class="n"><span data-count="45">45</span><small>名</small></span><ul><li>早稲田大学 9・慶應義塾大学 3</li><li>上智大学 12</li><li>東京理科大学 21</li></ul></div>
+        <div class="rc hl" data-anim><span class="label">早慶上理</span><span class="n"><span data-count="45">45</span><small>名</small></span><ul><li>早稲田大学 9・慶應義塾大学 3</li><li>上智大学 12</li><li>東京理科大学 21</li></ul></div>
+        <div class="rc" data-anim style="--d:1"><span class="label">GMARCH</span><span class="n"><span data-count="131">131</span><small>名</small></span><ul><li>学習院大学 19・明治大学 17</li><li>青山学院大学 4・立教大学 26</li><li>中央大学 17・法政大学 48</li></ul></div>
         <div class="rc" data-anim style="--d:2"><span class="label">上位私大</span><span class="n"><span data-count="74">74</span><small>名</small></span><ul><li>獨協大学 15・明治学院大学 11</li><li>國學院大學 10・成城大学 7</li><li>芝浦工業大学 6 ほか</li></ul></div>
-        <div class="rc" data-anim style="--d:3"><span class="label">日東駒専</span><span class="n"><span data-count="98">98</span><small>名</small></span><ul><li>東洋大学 41・日本大学 39</li><li>専修大学 12</li><li>駒澤大学 6</li></ul></div>
+        <div class="rc" data-anim style="--d:3"><span class="label">日東駒専</span><span class="n"><span data-count="98">98</span><small>名</small></span><ul><li>日本大学 39・東洋大学 41</li><li>駒澤大学 6</li><li>専修大学 12</li></ul></div>
       </div>
       <p class="res-note">※ 2026年春・現役生のみ・学校全体の合格者数（コース別ではありません）。このほか国公立大学に39名が合格しています。</p>
     </div>
